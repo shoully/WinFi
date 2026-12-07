@@ -20,19 +20,31 @@ jobs:
       - name: Build Project
         run: cmake --build build --config Release
 
-      - name: Prepare Release Asset
+      - name: Prepare Release Assets
         shell: pwsh
         run: |
           mkdir release_pkg
           copy build/Release/WinFi.exe release_pkg/
           copy LICENSE release_pkg/
           copy README.md release_pkg/
-          Compress-Archive -Path release_pkg/* -DestinationPath WinFi-v1.0.0-windows-x64.zip
+          Compress-Archive -Path release_pkg/* -DestinationPath "WinFi-${{ github.ref_name }}-windows-x64.zip"
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: WinFi-v1.0.0-windows-x64.zip
-          body_path: README.md
+          files: |
+            build/Release/WinFi.exe
+            WinFi-${{ github.ref_name }}-windows-x64.zip
+          body: |
+            ### What's New in ${{ github.ref_name }}
+            - **Instant Wi-Fi QR Code** — Scan with your phone camera to connect without typing the password.
+            - **System Tray & Notifications** — Minimizes to the tray with quick Start/Stop controls and status notifications.
+            - **Connected Devices List** — Shows connected device names and MAC addresses.
+            - **Start with Windows** — Optional checkbox to launch quietly in the tray on boot.
+            - **Polished UI** — Modern HiDPI interface, Show/Hide Password toggle, About dialog, and Buy Me a Coffee link.
+
+            ---
+            Download **`WinFi.exe`** directly below (no installer needed).
+            ☕ Support the project: [buymeacoffee.com/ihabahmed](https://buymeacoffee.com/ihabahmed)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
