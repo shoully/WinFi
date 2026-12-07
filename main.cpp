@@ -84,6 +84,7 @@ bool g_trayAdded        = false;
 bool g_trayTipShown     = false;
 bool g_allowExit        = false;
 bool g_hotspotActive    = false;
+bool g_demoMode         = false;
 
 int g_dpi = 96;
 bool g_isUpdatingInputs = false;
@@ -625,9 +626,23 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) 
             ApplyFont(g_hwndTrayHint, g_fontSmall);
 
             AddTrayIcon(hwnd);
-            RebuildQrCode();
-            RefreshHotspotState(true);
-            SetTimer(hwnd, TIMER_STATUS, 3000, nullptr);
+            if (g_demoMode) {
+                g_isUpdatingInputs = true;
+                SetWindowTextW(g_hwndSSID, L"WinFi_Hotspot");
+                SetWindowTextW(g_hwndPass, L"MySecurePass2026");
+                g_isUpdatingInputs = false;
+                RebuildQrCode();
+                SetStatus(L"Status: Active  •  2 devices connected");
+                UpdateButtonStates(true);
+                UpdateConnectedDevicesUI({
+                    L"iPhone-15-Pro   —   A4:83:E7:2F:91:0C",
+                    L"Galaxy-S24-Ultra   —   D8:50:E6:4B:12:AF"
+                });
+            } else {
+                RebuildQrCode();
+                RefreshHotspotState(true);
+                SetTimer(hwnd, TIMER_STATUS, 3000, nullptr);
+            }
             return 0;
         }
 
@@ -778,6 +793,9 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR pCmdLine, int nCmdShow
     RECT rect = { 0, 0, S(570), S(462) };
     AdjustWindowRectEx(&rect, style, FALSE, 0);
 
+    g_demoMode = (pCmdLine && wcsstr(pCmdLine, L"--demo") != nullptr);
+    bool startMinimized = (!g_demoMode && pCmdLine && wcsstr(pCmdLine, L"--minimized") != nullptr);
+
     HWND hwnd = CreateWindowExW(
         0, CLASS_NAME, L"Win-Fi  —  Hotspot & QR Share",
         style,
@@ -788,7 +806,6 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR pCmdLine, int nCmdShow
 
     if (!hwnd) return 0;
 
-    bool startMinimized = (pCmdLine && wcsstr(pCmdLine, L"--minimized") != nullptr);
     if (!startMinimized) {
         ShowWindow(hwnd, nCmdShow);
         UpdateWindow(hwnd);
