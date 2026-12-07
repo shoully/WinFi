@@ -9,6 +9,10 @@
 [![Download WinFi.exe](https://img.shields.io/badge/⬇_Download_WinFi.exe-Windows_10_%2F_11-0078D4?style=for-the-badge)](https://github.com/shoully/WinFi/releases/latest)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/ihabahmed)
 
+<br /><br />
+
+<img src="screenshot.png" alt="Win-Fi Screenshot" width="560" />
+
 </div>
 
 ---
