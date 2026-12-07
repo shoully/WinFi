@@ -622,7 +622,7 @@ void PaintWindow(HWND hwnd, HDC targetDc) {
     SelectObject(hdc, g_fontLabel);
     SIZE textSize = {};
     GetTextExtentPoint32W(hdc, g_statusText.c_str(), static_cast<int>(g_statusText.size()), &textSize);
-    int pillW = std::min(S(290), textSize.cx + S(36));
+    int pillW = std::min(S(290), static_cast<int>(textSize.cx) + S(36));
     int pillH = S(28);
     RECT pillRect = { S(596) - pillW, S(17), S(596), S(17) + pillH };
     DrawRoundedCard(hdc, pillRect, pillH, pillBg, pillBg);
@@ -723,7 +723,7 @@ void PaintWindow(HWND hwnd, HDC targetDc) {
     SelectObject(hdc, g_fontLabel);
     SIZE cntSize = {};
     GetTextExtentPoint32W(hdc, countStr.c_str(), static_cast<int>(countStr.size()), &cntSize);
-    int badgeW = std::max(S(24), cntSize.cx + S(14));
+    int badgeW = std::max(S(24), static_cast<int>(cntSize.cx) + S(14));
     RECT cntPill = { S(178), S(340), S(178) + badgeW, S(360) };
     DrawRoundedCard(hdc, cntPill, S(18), RGB(239, 246, 255), RGB(191, 219, 254));
     SetTextColor(hdc, COL_ACCENT);
