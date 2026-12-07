@@ -609,7 +609,7 @@ void PaintWindow(HWND hwnd, HDC targetDc) {
     SelectObject(hdc, g_fontSmall);
     SetTextColor(hdc, COL_TEXT_MUTED);
     RECT subRect = { S(96), S(19), S(280), S(46) };
-    DrawTextW(hdc, L"Hotspot & QR Share", -1, &subRect, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
+    DrawTextW(hdc, L"Hotspot & QR Share", -1, &subRect, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX);
 
     // Status Pill Badge (right-aligned in header)
     COLORREF pillBg  = (g_statusKind == StatusKind::Active) ? COL_SUCCESS_BG
@@ -622,7 +622,7 @@ void PaintWindow(HWND hwnd, HDC targetDc) {
     SelectObject(hdc, g_fontLabel);
     SIZE textSize = {};
     GetTextExtentPoint32W(hdc, g_statusText.c_str(), static_cast<int>(g_statusText.size()), &textSize);
-    int pillW = std::min(S(290), static_cast<int>(textSize.cx) + S(36));
+    int pillW = std::min(S(310), static_cast<int>(textSize.cx) + S(48));
     int pillH = S(28);
     RECT pillRect = { S(596) - pillW, S(17), S(596), S(17) + pillH };
     DrawRoundedCard(hdc, pillRect, pillH, pillBg, pillBg);
@@ -642,7 +642,7 @@ void PaintWindow(HWND hwnd, HDC targetDc) {
 
     SetTextColor(hdc, pillTxt);
     RECT pillTextRect = { dotX + dotSize + S(7), pillRect.top, pillRect.right - S(10), pillRect.bottom };
-    DrawTextW(hdc, g_statusText.c_str(), -1, &pillTextRect, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
+    DrawTextW(hdc, g_statusText.c_str(), -1, &pillTextRect, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS | DT_NOPREFIX);
 
     // 2. Left Card: Hotspot Settings
     RECT leftCard = { S(24), S(60), S(332), S(312) };
