@@ -16,11 +16,12 @@ if(MSVC)
 endif()
 
 # Define the executable as a Win32 GUI app (no console window)
-add_executable(WinFi WIN32 main.cpp)
+add_executable(WinFi WIN32 main.cpp qrcodegen.cpp)
 
 # Link core Windows libraries
 target_link_libraries(WinFi PRIVATE 
     user32.lib 
     gdi32.lib 
+    shell32.lib
     runtimeobject.lib
 )
