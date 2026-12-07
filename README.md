@@ -1,57 +1,46 @@
+<div align="center">
+
+<img src="winfi_logo.png" alt="Win-Fi Logo" width="120" />
+
 # Win-Fi
-![Win-Fi Logo](/winfi_logo.png)
 
-[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/ihabahmed)
+**Share your Windows PC's internet as a Wi-Fi hotspot — and connect your phone in seconds with a QR code.**
 
-OS | License | Compatibility
---- | --- | ---
-Windows | GNU GPL v2.0 | Windows 10, 11
+[![Download WinFi.exe](https://img.shields.io/badge/⬇_Download_WinFi.exe-Windows_10_%2F_11-0078D4?style=for-the-badge)](https://github.com/shoully/WinFi/releases/latest)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/ihabahmed)
 
-**Win-Fi** is a lightweight, native C++ app that turns your Windows PC into a Wi-Fi hotspot and generates an **instant scannable QR code** so phones and tablets can connect in seconds without typing a password.
+</div>
 
-> **Project Status:** Win-Fi started back when sharing internet on Windows required running `netsh` commands in the terminal. Modern Windows now includes a built-in Mobile Hotspot toggle, though it still doesn't provide a QR code to connect phones easily. This project is now **feature-complete** and no longer actively maintained, but remains available as a clean, standalone utility.
+---
+
+### Why Win-Fi?
+Windows 10 and 11 have a built-in hotspot switch, but they still make you type the password manually on every phone. **Win-Fi** is a tiny, single-file app (no installer needed) that gives you a live scannable QR code, a system tray menu, and a list of connected devices.
 
 ### Features
-- **Instant Wi-Fi QR Code:** Live QR code (`WIFI:T:WPA;...`) updates as you type — just point your phone camera at the screen to join.
-- **Native & Fast:** Built with pure C++17, Win32, and C++/WinRT (`NetworkOperatorTetheringManager`) with zero external runtime dependencies.
-- **Live Status & Device Count:** Auto-loads your existing Windows hotspot settings, shows live on/off status, and displays how many devices are connected.
-- **Clean UX:** HiDPI-aware interface with a Show/Hide Password toggle.
+- **Instant Wi-Fi QR Code** — Scan with any iPhone or Android camera to join right away.
+- **System Tray** — Runs quietly in the tray with quick Start/Stop controls and status notifications.
+- **Connected Devices** — See who is connected (device name and MAC address).
+- **Start with Windows** — Optional checkbox to launch quietly in the tray when your PC starts.
+- **Tiny & Portable** — Just one small `.exe` file. No installer, no `.NET`, no background bloat.
 
-### Support the Project
-If Win-Fi saved you time or you found the code useful, you can support my work here:
+### How to Use
+1. Download `WinFi.exe` from the **[Latest Release](https://github.com/shoully/WinFi/releases/latest)**.
+2. Run `WinFi.exe` *(run as Administrator if Windows asks)*.
+3. Click **Start Hotspot** and point your phone camera at the QR code.
 
-☕ **[buymeacoffee.com/ihabahmed](https://buymeacoffee.com/ihabahmed)**
+### Build from Source
+Requires Windows 10/11, CMake, and Visual Studio with the **Desktop development with C++** workload:
 
-### How to Build
-To build Win-Fi, you need a C++ compiler that supports C++17 and the Windows SDK.
-
-#### Using Visual Studio (Recommended)
-1. Open the folder in Visual Studio (or open `CMakeLists.txt`).
-2. Ensure you have the **"Desktop development with C++"** workload installed.
-3. Build the project as a **Release** x64 target.
-
-#### Using CMake (CLI)
 ```bash
 cmake -B build -S . -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
 ```
 
-### Important Notes
-- **Administrator Privileges:** Managing the Windows Mobile Hotspot is a system-level operation. You may need to run `WinFi.exe` as an **Administrator**.
-- **Hardware Support:** Your Wi-Fi adapter must support Mobile Hotspot / Wi-Fi Direct (most modern laptops and USB Wi-Fi adapters do).
+### Support & Status
+Win-Fi is **feature-complete** and no longer actively maintained, but it remains free and open source for anyone who finds it useful.
 
-### Legacy Manual Setup (netsh)
-On older Windows versions (Windows 7/8) with compatible drivers, you can still manage the legacy "Hosted Network" manually via Command Prompt:
+If it saved you time, feel free to support my work: **[buymeacoffee.com/ihabahmed](https://buymeacoffee.com/ihabahmed)**
 
-```bash
-# Setup
-netsh wlan set hostednetwork mode=allow ssid=winfi key=password123
-# Start
-netsh wlan start hostednetwork
-# Stop
-netsh wlan stop hostednetwork
-```
+---
 
-### Credits & License
-- QR code generation powered by [Project Nayuki's QR Code generator library](https://www.nayuki.io/page/qr-code-generator-library) (MIT License).
-- Win-Fi is licensed under the GNU GPL v2.0 License — see the [LICENSE](LICENSE) file for details.
+<sub>Created by **Ihab Ahmed** · Licensed under [GNU GPL v2.0](LICENSE) · QR code generation by [Project Nayuki](https://www.nayuki.io/page/qr-code-generator-library) (MIT)</sub>

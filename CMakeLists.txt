@@ -23,5 +23,6 @@ target_link_libraries(WinFi PRIVATE
     user32.lib 
     gdi32.lib 
     shell32.lib
+    advapi32.lib
     runtimeobject.lib
 )
